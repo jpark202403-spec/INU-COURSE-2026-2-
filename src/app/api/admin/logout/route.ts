@@ -1,0 +1,18 @@
+import { NextResponse } from 'next/server'
+import { ADMIN_COOKIE_NAME } from '@/lib/adminAuth'
+
+export async function POST() {
+  const response = NextResponse.json({ success: true, message: '로그아웃되었습니다.' })
+
+  response.cookies.set({
+    name: ADMIN_COOKIE_NAME,
+    value: '',
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'strict',
+    maxAge: 0,
+    path: '/',
+  })
+
+  return response
+}
